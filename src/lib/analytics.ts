@@ -1,34 +1,68 @@
-// Analytics event tracking helpers for Google Analytics & Facebook Pixel
+// Analytics & Ad Conversion Tracking helpers (Google Ads, GA4 & Meta Pixel)
 
 declare global {
   interface Window {
-    gtag?: (...args: any[]) => void;
-    fbq?: (...args: any[]) => void;
+    gtag?: (...args: unknown[]) => void;
+    fbq?: (...args: unknown[]) => void;
   }
 }
 
 export const trackContactEvent = (channel: string = 'LINE') => {
-  if (typeof window !== 'undefined') {
-    // 1. Google Analytics 4 Event (Lead / Contact)
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', 'contact_click', {
-        event_category: 'Engagement',
-        event_label: channel,
-        channel: channel
-      });
-      window.gtag('event', 'generate_lead', {
-        currency: 'THB',
-        value: 1
-      });
-    }
+  if (typeof window === 'undefined') return;
 
-    // 2. Facebook Pixel Event (Contact / Lead)
-    if (typeof window.fbq === 'function') {
-      window.fbq('track', 'Contact', {
-        content_name: channel,
-        status: 'clicked'
+  const googleAdsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim();
+  const googleAdsLabel = process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL?.trim();
+
+  // 1. Google Analytics 4 + Google Ads Conversion
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', 'contact_click', {
+      event_category: 'Engagement',
+      event_label: channel,
+      channel,
+    });
+
+    window.gtag('event', 'generate_lead', {
+      currency: 'THB',
+      value: 7990,
+      method: channel,
+    });
+
+    // Fire dedicated Google Ads Conversion event when AW ID + Conversion Label are configured
+    if (googleAdsId && googleAdsLabel) {
+      window.gtag('event', 'conversion', {
+        send_to: `${googleAdsId}/${googleAdsLabel}`,
+        value: 7990,
+        currency: 'THB',
       });
-      window.fbq('track', 'Lead');
     }
+  }
+
+  // 2. Meta Pixel Event (when configured)
+  if (typeof window.fbq === 'function') {
+    window.fbq('track', 'Contact', {
+      content_name: channel,
+      status: 'clicked',
+    });
+    window.fbq('track', 'Lead', {
+      value: 7990,
+      currency: 'THB',
+    });
+  }
+};
+
+export const trackSalesPageEvent = (eventName: string, label: string) => {
+  if (typeof window === 'undefined') return;
+
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', eventName, {
+      event_category: 'WebDesign_SalesPage',
+      event_label: label,
+    });
+  }
+
+  if (typeof window.fbq === 'function') {
+    window.fbq('trackCustom', eventName, {
+      label,
+    });
   }
 };

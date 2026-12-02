@@ -1,27 +1,30 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import FloatingContactWidget from '@/components/FloatingContactWidget';
 import AnalyticsTracker from '@/components/AnalyticsTracker';
+import CookieConsentBanner from '@/components/sales-page/CookieConsentBanner';
 
 export const viewport: Viewport = {
-  themeColor: '#080d14',
+  themeColor: '#ffffff',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://innovatech.app'),
-  title: 'InnovaTech Solutions | บริษัทรับทำเว็บไซต์ & พัฒนาซอฟต์แวร์ระดับ Enterprise',
-  description: 'InnovaTech Solutions ผู้เชี่ยวชาญด้านการพัฒนา Custom Web Applications, ออกแบบ UX/UI Design, Cloud Architecture และระบบธุรกิจครบวงจร ส่งมอบงานตรงเวลา เป็นเจ้าของ Source Code 100%',
+  metadataBase: new URL('https://www.innovatechth.com'),
+  alternates: {
+    canonical: '/',
+  },
+  title: 'รับทำเว็บไซต์ธุรกิจ & ปรับปรุงเว็บเก่า | ฟรี! ประเมินราคาและวางโครงสร้างใน 24 ชม. | InnovaTech',
+  description: 'บริการรับทำเว็บไซต์ธุรกิจ Custom 100% สำหรับ SME & องค์กร และบริการปรับโฉมเว็บไซต์เก่าให้โหลดไว รองรับมือถือ & SEO 100% ส่งมอบ Source Code ครบ ทัก LINE ประเมินราคาและวางโครงสร้างฟรีภายใน 24 ชม.',
   keywords: [
+    'รับทำเว็บไซต์ธุรกิจ',
+    'รับทำเว็บไซต์บริษัท',
+    'ปรับปรุงเว็บไซต์เก่า',
+    'รีโนเวทเว็บไซต์',
+    'รับทำ Sale Page',
+    'ออกแบบเว็บไซต์ SME',
     'รับทำเว็บไซต์',
-    'รับพัฒนาเว็บแอปพลิเคชัน',
-    'Custom Web Application',
-    'Enterprise Software Development',
-    'UX UI Design Bangkok',
-    'ระบบ ERP POS',
-    'Next.js Web Developer Thailand',
     'InnovaTech Solutions'
   ],
   authors: [{ name: 'InnovaTech Solutions Team' }],
@@ -35,24 +38,24 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'th_TH',
-    url: 'https://innovatech.app',
+    url: 'https://www.innovatechth.com',
     siteName: 'InnovaTech Solutions',
-    title: 'InnovaTech Solutions | บริษัทรับทำเว็บไซต์ & พัฒนาซอฟต์แวร์ระดับ Enterprise',
-    description: 'พัฒนา Custom Web Applications, ออกแบบ UX/UI ยุคใหม่, สถาปัตยกรรมระบบ Cloud ที่มีความเสถียรสูง ส่งมอบกรรมสิทธิ์ Source Code 100% พร้อมรับประกันดูแลตลอดสัญญา',
+    title: 'รับทำเว็บไซต์ธุรกิจ & ปรับปรุงเว็บเก่า | ฟรี! ประเมินราคาและวางโครงสร้างใน 24 ชม.',
+    description: 'เปลี่ยนเว็บไซต์ธุรกิจให้เป็นพนักงานขาย 24 ชม. ออกแบบ Custom 100% รองรับมือถือ โหลดไว พร้อมยิงแอดและติด Google ทัก LINE รับแผนเบื้องต้นฟรี',
     images: [
       {
         url: '/images/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'InnovaTech Solutions - Custom Web Applications & Enterprise Software',
+        alt: 'InnovaTech Solutions - รับทำเว็บไซต์ธุรกิจและปรับปรุงเว็บไซต์เก่า',
         type: 'image/jpeg',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'InnovaTech Solutions | บริษัทรับทำเว็บไซต์ & พัฒนาซอฟต์แวร์ระดับ Enterprise',
-    description: 'พัฒนา Custom Web Applications, ออกแบบ UX/UI ยุคใหม่, สถาปัตยกรรมระบบ Cloud มั่นคงปลอดภัย 100%',
+    title: 'รับทำเว็บไซต์ธุรกิจ & ปรับปรุงเว็บเก่า | InnovaTech Solutions',
+    description: 'สร้างเว็บไซต์ธุรกิจใหม่ & รีโนเวทเว็บเก่าให้โหลดไว รองรับมือถือ 100% ทัก LINE ประเมินราคา + วางโครงสร้างฟรีใน 24 ชม.',
     images: ['/images/og-image.jpg'],
   },
   robots: {
@@ -79,16 +82,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="th" className="scroll-smooth dark">
-      <body className="antialiased min-h-screen selection:bg-[#2bccaf] selection:text-slate-950">
+    <html lang="th" className="scroll-smooth">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="antialiased min-h-screen bg-white text-slate-900 selection:bg-teal-200 selection:text-slate-950">
         {/* Analytics & Pixel Tracking (GA4 & Meta Pixel) */}
         <AnalyticsTracker />
 
         {/* Main Page Content */}
         {children}
 
-        {/* Global Floating Quick Contact Widget */}
-        <FloatingContactWidget />
+        {/* Non-Intrusive PDPA Cookie Consent Banner */}
+        <CookieConsentBanner />
       </body>
     </html>
   );

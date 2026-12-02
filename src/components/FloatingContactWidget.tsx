@@ -1,11 +1,18 @@
 'use client';
 
 import React, { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { MessageCircle, Facebook, Mail, X, ChevronUp } from 'lucide-react';
 import { trackContactEvent } from '@/lib/analytics';
 
 export default function FloatingContactWidget() {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+
+  // Dedicated Light Corporate Sales Page (/web-design) uses its own sticky CTA bar
+  if (pathname?.startsWith('/web-design')) {
+    return null;
+  }
 
   return (
     <aside aria-label="ช่องทางติดต่อด่วน" className="fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-2 select-none">

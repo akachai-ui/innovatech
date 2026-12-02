@@ -4,38 +4,43 @@ import React from 'react';
 import Script from 'next/script';
 
 export default function AnalyticsTracker() {
-  const gaId = process.env.NEXT_PUBLIC_GA_ID || 'G-INNOVATECH';
-  const fbPixelId = process.env.NEXT_PUBLIC_FB_PIXEL_ID || '123456789012345';
+  const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim();
+  const googleAdsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim();
+  const fbPixelId = process.env.NEXT_PUBLIC_FB_PIXEL_ID?.trim();
+
+  // Primary Google Tag ID (prefer Google Ads Tag or GA4)
+  const primaryGtagId = googleAdsId || gaId;
 
   return (
     <>
       {/* ======================================================== */}
-      {/* 📈 GOOGLE ANALYTICS 4 (GA4) - Loaded on Idle */}
+      {/* 📈 GOOGLE TAG (Google Ads AW-XXXX + GA4 G-XXXX) */}
+      {/* Loaded afterInteractive so fast ad clicks never miss conversions */}
       {/* ======================================================== */}
-      {gaId && (
+      {primaryGtagId && (
         <>
           <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-            strategy="lazyOnload"
+            src={`https://www.googletagmanager.com/gtag/js?id=${primaryGtagId}`}
+            strategy="afterInteractive"
           />
-          <Script id="google-analytics" strategy="lazyOnload">
+          <Script id="google-tag-init" strategy="afterInteractive">
             {`
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
+              window.gtag = gtag;
               gtag('js', new Date());
-              gtag('config', '${gaId}', {
-                page_path: window.location.pathname,
-              });
+              ${gaId ? `gtag('config', '${gaId}', { page_path: window.location.pathname });` : ''}
+              ${googleAdsId ? `gtag('config', '${googleAdsId}');` : ''}
             `}
           </Script>
         </>
       )}
 
       {/* ======================================================== */}
-      {/* 🎯 FACEBOOK PIXEL (META PIXEL) - Loaded on Idle */}
+      {/* 🎯 META PIXEL (Optional — loads only when real ID is set) */}
       {/* ======================================================== */}
       {fbPixelId && (
-        <Script id="facebook-pixel" strategy="lazyOnload">
+        <Script id="facebook-pixel" strategy="afterInteractive">
           {`
             !function(f,b,e,v,n,t,s)
             {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
