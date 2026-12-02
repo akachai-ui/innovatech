@@ -112,9 +112,11 @@ export default function SalesProcessAndTrust() {
   };
 
   const handleStepSwipe = () => {
-    if (!stepScrollRef.current) return;
-    const { scrollLeft, offsetWidth } = stepScrollRef.current;
-    const idx = Math.round(scrollLeft / (offsetWidth * 0.78));
+    const el = stepScrollRef.current;
+    if (!el) return;
+    const firstCard = el.children[0] as HTMLElement | undefined;
+    const stepWidth = firstCard ? firstCard.offsetWidth + 14 : el.offsetWidth * 0.78;
+    const idx = Math.round(el.scrollLeft / stepWidth);
     const clamped = Math.min(Math.max(idx, 0), steps.length - 1);
     if (clamped !== activeStep) {
       setActiveStep(clamped);
@@ -122,7 +124,10 @@ export default function SalesProcessAndTrust() {
   };
 
   return (
-    <section id="process" className="relative w-full py-12 sm:py-24 bg-slate-50 border-t border-slate-200/80">
+    <section
+      id="process"
+      className="relative w-full py-12 sm:py-24 bg-slate-50 border-t border-slate-200/80 scroll-mt-20 sm:scroll-mt-24"
+    >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 space-y-12 sm:space-y-20">
         {/* PART A: Interactive 3D Crystal 4-Step Process (Swipeable on Mobile, 4-Col Grid on Desktop) */}
         <div>
@@ -175,78 +180,79 @@ export default function SalesProcessAndTrust() {
           </ScrollReveal>
 
           {/* Mobile Horizontal Swipe Carousel (< sm) | 2-Col Tablet / 4-Col Desktop Grid */}
-          <div
-            ref={stepScrollRef}
-            onScroll={handleStepSwipe}
-            className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 lg:gap-6 overflow-x-auto sm:overflow-visible pb-3 sm:pb-0 snap-x snap-mandatory scroll-smooth"
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-          >
-            {steps.map((step, idx) => {
-              const isActive = activeStep === idx;
-              return (
-                <ScrollReveal
-                  key={step.num}
-                  delayMs={idx * 70}
-                  className="w-[78vw] sm:w-auto shrink-0 snap-center"
-                >
-                  <TiltCard maxTilt={5} className="h-full rounded-3xl">
-                    <button
-                      type="button"
-                      onClick={() => handleSelectStep(idx)}
-                      onMouseEnter={() => setActiveStep(idx)}
-                      className={`w-full h-full text-left group rounded-3xl bg-white border transition-all duration-300 overflow-hidden flex flex-col cursor-pointer ${
-                        isActive
-                          ? 'border-teal-500 ring-2 ring-teal-500/20 shadow-lg sm:shadow-xl shadow-teal-900/10'
-                          : 'border-slate-200/90 hover:border-teal-400 shadow-sm hover:shadow-xl hover:shadow-slate-200/70'
-                      }`}
-                    >
-                      {/* 3D Crystal Visual Stage */}
-                      <div className="relative w-full aspect-[16/10] bg-[#eef7f6] overflow-hidden">
-                        <Image
-                          src={step.image}
-                          alt={step.title}
-                          fill
-                          loading="lazy"
-                          sizes="(max-width: 640px) 78vw, (max-width: 1024px) 50vw, 340px"
-                          className={`object-cover object-center transition-transform duration-500 ${
-                            isActive ? 'scale-105' : 'group-hover:scale-105'
-                          }`}
-                        />
+          <ScrollReveal>
+            <div
+              ref={stepScrollRef}
+              onScroll={handleStepSwipe}
+              className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 lg:gap-6 overflow-x-auto sm:overflow-visible pb-3 sm:pb-0 snap-x snap-mandatory scroll-smooth"
+              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+            >
+              {steps.map((step, idx) => {
+                const isActive = activeStep === idx;
+                return (
+                  <div
+                    key={step.num}
+                    className="w-[78vw] sm:w-auto shrink-0 snap-center"
+                  >
+                    <TiltCard maxTilt={5} className="h-full rounded-3xl">
+                      <button
+                        type="button"
+                        onClick={() => handleSelectStep(idx)}
+                        onMouseEnter={() => setActiveStep(idx)}
+                        className={`w-full h-full text-left group rounded-3xl bg-white border transition-all duration-300 overflow-hidden flex flex-col cursor-pointer ${
+                          isActive
+                            ? 'border-teal-500 ring-2 ring-teal-500/20 shadow-lg sm:shadow-xl shadow-teal-900/10'
+                            : 'border-slate-200/90 hover:border-teal-400 shadow-sm hover:shadow-xl hover:shadow-slate-200/70'
+                        }`}
+                      >
+                        {/* 3D Crystal Visual Stage */}
+                        <div className="relative w-full aspect-[16/10] bg-[#eef7f6] overflow-hidden">
+                          <Image
+                            src={step.image}
+                            alt={step.title}
+                            fill
+                            loading="lazy"
+                            sizes="(max-width: 640px) 78vw, (max-width: 1024px) 50vw, 340px"
+                            className={`object-cover object-center transition-transform duration-500 ${
+                              isActive ? 'scale-105' : 'group-hover:scale-105'
+                            }`}
+                          />
 
-                        <span
-                          className={`absolute top-2.5 left-2.5 sm:top-3 sm:left-3 px-2.5 sm:px-3 py-1 rounded-full text-[10.5px] sm:text-[11px] font-bold tracking-[0.05em] shadow-sm transition-colors ${
-                            isActive
-                              ? 'bg-teal-600 text-white'
-                              : 'bg-slate-900/90 backdrop-blur-md text-white'
-                          }`}
-                        >
-                          STEP {step.num}
-                        </span>
+                          <span
+                            className={`absolute top-2.5 left-2.5 sm:top-3 sm:left-3 px-2.5 sm:px-3 py-1 rounded-full text-[10.5px] sm:text-[11px] font-bold tracking-[0.05em] shadow-sm transition-colors ${
+                              isActive
+                                ? 'bg-teal-600 text-white'
+                                : 'bg-slate-900/90 backdrop-blur-md text-white'
+                            }`}
+                          >
+                            STEP {step.num}
+                          </span>
 
-                        <span className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md border border-teal-200/80 text-teal-800 text-[10.5px] sm:text-[11px] font-bold tracking-[0.01em] shadow-sm">
-                          {step.time}
-                        </span>
-                      </div>
+                          <span className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md border border-teal-200/80 text-teal-800 text-[10.5px] sm:text-[11px] font-bold tracking-[0.01em] shadow-sm">
+                            {step.time}
+                          </span>
+                        </div>
 
-                      {/* Crisp Step Content */}
-                      <div className="p-4 sm:p-6 flex-1 flex flex-col justify-start space-y-1.5 sm:space-y-2 text-center">
-                        <h3
-                          className={`text-[15px] sm:text-base font-bold transition-colors tracking-[0.01em] ${
-                            isActive ? 'text-teal-700' : 'text-slate-900 group-hover:text-teal-700'
-                          }`}
-                        >
-                          {step.title}
-                        </h3>
-                        <p className="text-xs sm:text-[13px] text-slate-500 leading-[1.6] sm:leading-[1.65] tracking-[0.01em]">
-                          {step.desc}
-                        </p>
-                      </div>
-                    </button>
-                  </TiltCard>
-                </ScrollReveal>
-              );
-            })}
-          </div>
+                        {/* Crisp Step Content */}
+                        <div className="p-4 sm:p-6 flex-1 flex flex-col justify-start space-y-1.5 sm:space-y-2 text-center">
+                          <h3
+                            className={`text-[15px] sm:text-base font-bold transition-colors tracking-[0.01em] ${
+                              isActive ? 'text-teal-700' : 'text-slate-900 group-hover:text-teal-700'
+                            }`}
+                          >
+                            {step.title}
+                          </h3>
+                          <p className="text-xs sm:text-[13px] text-slate-500 leading-[1.6] sm:leading-[1.65] tracking-[0.01em]">
+                            {step.desc}
+                          </p>
+                        </div>
+                      </button>
+                    </TiltCard>
+                  </div>
+                );
+              })}
+            </div>
+          </ScrollReveal>
 
           {/* Mobile Stepper Dots */}
           <div className="flex sm:hidden items-center justify-center gap-2 mt-2">

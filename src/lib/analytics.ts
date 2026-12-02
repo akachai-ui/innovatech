@@ -13,18 +13,20 @@ export const trackContactEvent = (channel: string = 'LINE') => {
   const googleAdsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim();
   const googleAdsLabel = process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL?.trim();
 
-  // 1. Google Analytics 4 + Google Ads Conversion
+  // 1. Google Analytics 4 + Google Ads Conversion (beacon ensures mobile LINE/Phone app switches never drop hits)
   if (typeof window.gtag === 'function') {
     window.gtag('event', 'contact_click', {
       event_category: 'Engagement',
       event_label: channel,
       channel,
+      transport_type: 'beacon',
     });
 
     window.gtag('event', 'generate_lead', {
       currency: 'THB',
       value: 7990,
       method: channel,
+      transport_type: 'beacon',
     });
 
     // Fire dedicated Google Ads Conversion event when AW ID + Conversion Label are configured
@@ -33,6 +35,7 @@ export const trackContactEvent = (channel: string = 'LINE') => {
         send_to: `${googleAdsId}/${googleAdsLabel}`,
         value: 7990,
         currency: 'THB',
+        transport_type: 'beacon',
       });
     }
   }

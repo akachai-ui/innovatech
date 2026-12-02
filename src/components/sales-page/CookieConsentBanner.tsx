@@ -2,11 +2,14 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Cookie, X } from 'lucide-react';
 
 const STORAGE_KEY = 'innovatech_cookie_consent_v1';
 
 export default function CookieConsentBanner() {
+  const pathname = usePathname();
+  const isHome = pathname === '/';
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -49,7 +52,9 @@ export default function CookieConsentBanner() {
     <aside
       role="dialog"
       aria-label="การยินยอมใช้งานคุกกี้"
-      className="fixed z-50 bottom-[66px] left-3 right-3 md:bottom-6 md:left-6 md:right-auto md:max-w-[390px]"
+      className={`fixed z-50 left-3 right-3 md:bottom-6 md:left-6 md:right-auto md:max-w-[390px] ${
+        isHome ? 'bottom-[70px]' : 'bottom-3'
+      }`}
     >
       <div className="rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-[0_12px_40px_rgba(15,23,42,0.14)] p-3.5 sm:p-5 space-y-3">
         <div className="flex items-start justify-between gap-3">

@@ -105,9 +105,11 @@ export default function SalesPortfolio() {
   };
 
   const handleScroll = () => {
-    if (!scrollRef.current) return;
-    const { scrollLeft, offsetWidth } = scrollRef.current;
-    const idx = Math.round(scrollLeft / (offsetWidth * 0.85));
+    const el = scrollRef.current;
+    if (!el) return;
+    const firstCard = el.children[0] as HTMLElement | undefined;
+    const stepWidth = firstCard ? firstCard.offsetWidth + 16 : el.offsetWidth * 0.82;
+    const idx = Math.round(el.scrollLeft / stepWidth);
     setActiveIdx(Math.min(Math.max(idx, 0), visibleProjects.length - 1));
   };
 
@@ -121,7 +123,7 @@ export default function SalesPortfolio() {
   };
 
   return (
-    <section id="portfolio" className="relative w-full py-12 sm:py-24 bg-white">
+    <section id="portfolio" className="relative w-full py-12 sm:py-24 bg-white scroll-mt-20 sm:scroll-mt-24">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
         {/* Section Header */}
         <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-5 mb-6 sm:mb-10">
@@ -176,80 +178,81 @@ export default function SalesPortfolio() {
         </ScrollReveal>
 
         {/* Mobile Horizontal Swipe (< md) | Symmetrical 2x3 Tablet / 3x2 Desktop Grid with 3D TiltCards */}
-        <div
-          ref={scrollRef}
-          onScroll={handleScroll}
-          className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-7 overflow-x-auto md:overflow-visible pb-3 md:pb-0 snap-x snap-mandatory scroll-smooth"
-          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-        >
-          {visibleProjects.map((item, idx) => (
-            <ScrollReveal
-              key={`${filter}-${item.id}`}
-              delayMs={idx * 70}
-              className="w-[82vw] sm:w-[400px] md:w-auto shrink-0 snap-center"
-            >
-              <TiltCard maxTilt={4} className="h-full rounded-3xl">
-                <a
-                  href={item.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackSalesPageEvent('portfolio_demo_click', item.title)}
-                  className="h-full group rounded-3xl bg-white border border-slate-200/90 hover:border-teal-400 shadow-sm hover:shadow-2xl hover:shadow-slate-200/80 transition-all duration-300 overflow-hidden flex flex-col justify-between"
-                >
-                  {/* Mockup Showcase Stage */}
-                  <div className="relative w-full aspect-[16/10] bg-gradient-to-br from-[#0b1322] via-[#111d30] to-[#0a1924] p-3 flex items-center justify-center overflow-hidden">
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      loading="lazy"
-                      sizes="(max-width: 768px) 84vw, (max-width: 1024px) 50vw, 460px"
-                      className={`${
-                        item.cover ? 'object-cover' : 'object-contain p-3'
-                      } group-hover:scale-[1.06] transition-transform duration-500`}
-                    />
+        <ScrollReveal>
+          <div
+            ref={scrollRef}
+            onScroll={handleScroll}
+            className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-7 overflow-x-auto md:overflow-visible pb-3 md:pb-0 snap-x snap-mandatory scroll-smooth"
+            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+          >
+            {visibleProjects.map((item) => (
+              <div
+                key={`${filter}-${item.id}`}
+                className="w-[82vw] sm:w-[400px] md:w-auto shrink-0 snap-center"
+              >
+                <TiltCard maxTilt={4} className="h-full rounded-3xl">
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackSalesPageEvent('portfolio_demo_click', item.title)}
+                    className="h-full group rounded-3xl bg-white border border-slate-200/90 hover:border-teal-400 shadow-sm hover:shadow-2xl hover:shadow-slate-200/80 transition-all duration-300 overflow-hidden flex flex-col justify-between"
+                  >
+                    {/* Mockup Showcase Stage */}
+                    <div className="relative w-full aspect-[16/10] bg-gradient-to-br from-[#0b1322] via-[#111d30] to-[#0a1924] p-3 flex items-center justify-center overflow-hidden">
+                      <Image
+                        src={item.image}
+                        alt={item.title}
+                        fill
+                        loading="lazy"
+                        sizes="(max-width: 768px) 84vw, (max-width: 1024px) 50vw, 460px"
+                        className={`${
+                          item.cover ? 'object-cover' : 'object-contain p-3'
+                        } group-hover:scale-[1.06] transition-transform duration-500`}
+                      />
 
-                    {/* Top-Left Industry Tag */}
-                    <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 px-2.5 sm:px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-slate-900 text-[10.5px] sm:text-[11px] font-bold shadow-sm tracking-[0.01em]">
-                      {item.industry}
+                      {/* Top-Left Industry Tag */}
+                      <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 px-2.5 sm:px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-slate-900 text-[10.5px] sm:text-[11px] font-bold shadow-sm tracking-[0.01em]">
+                        {item.industry}
+                      </div>
+
+                      {/* Top-Right Live Action Pill */}
+                      <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-full bg-teal-600 text-white text-[10.5px] sm:text-[11px] font-bold shadow-md group-hover:bg-[#06C755] group-hover:scale-105 transition-all tracking-[0.01em]">
+                        <span>ดูเว็บจริง</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </div>
                     </div>
 
-                    {/* Top-Right Live Action Pill */}
-                    <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-full bg-teal-600 text-white text-[10.5px] sm:text-[11px] font-bold shadow-md group-hover:bg-[#06C755] group-hover:scale-105 transition-all tracking-[0.01em]">
-                      <span>ดูเว็บจริง</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </div>
-                  </div>
+                    {/* Card Content */}
+                    <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between space-y-3.5 sm:space-y-4">
+                      <div className="space-y-1.5">
+                        <h3 className="text-[15px] sm:text-lg font-bold text-slate-900 group-hover:text-teal-700 transition-colors tracking-[0.01em] leading-snug">
+                          {item.title}
+                        </h3>
+                        <p className="text-xs sm:text-[13.5px] text-slate-600 leading-[1.65] sm:leading-[1.7] tracking-[0.01em]">
+                          {item.desc}
+                        </p>
+                      </div>
 
-                  {/* Card Content */}
-                  <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between space-y-3.5 sm:space-y-4">
-                    <div className="space-y-1.5">
-                      <h3 className="text-[15px] sm:text-lg font-bold text-slate-900 group-hover:text-teal-700 transition-colors tracking-[0.01em] leading-snug">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs sm:text-[13.5px] text-slate-600 leading-[1.65] sm:leading-[1.7] tracking-[0.01em]">
-                        {item.desc}
-                      </p>
+                      {/* Highlights Bar */}
+                      <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100">
+                        {item.highlights.map((tag, hIdx) => (
+                          <span
+                            key={hIdx}
+                            className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-slate-700 text-[10.5px] sm:text-[11px] font-semibold tracking-[0.01em]"
+                          >
+                            <CheckCircle2 className="w-3 h-3 text-teal-600 shrink-0" />
+                            <span>{tag}</span>
+                          </span>
+                        ))}
+                      </div>
                     </div>
-
-                    {/* Highlights Bar */}
-                    <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100">
-                      {item.highlights.map((tag, hIdx) => (
-                        <span
-                          key={hIdx}
-                          className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-slate-700 text-[10.5px] sm:text-[11px] font-semibold tracking-[0.01em]"
-                        >
-                          <CheckCircle2 className="w-3 h-3 text-teal-600 shrink-0" />
-                          <span>{tag}</span>
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </a>
-              </TiltCard>
-            </ScrollReveal>
-          ))}
-        </div>
+                  </a>
+                </TiltCard>
+              </div>
+            ))}
+          </div>
+        </ScrollReveal>
 
         {/* Clickable Mobile Pagination Dots */}
         {visibleProjects.length > 1 && (

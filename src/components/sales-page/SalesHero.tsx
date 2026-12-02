@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import {
   CheckCircle2,
@@ -19,6 +19,14 @@ export default function SalesHero() {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, sx: 50, sy: 50, hovering: false });
   const [selectedGoal, setSelectedGoal] = useState<'new' | 'redesign'>('new');
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const param = params.get('mode') || params.get('track');
+    if (param === 'redesign') {
+      setSelectedGoal('redesign');
+    }
+  }, []);
+
   const updatePointer = (clientX: number, clientY: number) => {
     const el = visualRef.current;
     if (!el) return;
@@ -34,14 +42,9 @@ export default function SalesHero() {
     });
   };
 
-  const handleVisualMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
     updatePointer(e.clientX, e.clientY);
-  };
-
-  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.touches[0]) {
-      updatePointer(e.touches[0].clientX, e.touches[0].clientY);
-    }
   };
 
   const handleVisualLeave = () => {
@@ -57,14 +60,13 @@ export default function SalesHero() {
   return (
     <section className="relative w-full overflow-hidden bg-white">
       <div className="grid grid-cols-1 lg:grid-cols-12 lg:min-h-[calc(100vh-98px)]">
-        {/* Visual Column: Compact Mobile-First 3D Stage (220px on Mobile so Headline & CTA fit Above the Fold!) */}
+        {/* Visual Column: Compact Mobile-First 3D Stage (225px on Mobile so Headline & CTA fit Above the Fold!) */}
         <div
           ref={visualRef}
-          onMouseMove={handleVisualMove}
-          onMouseLeave={handleVisualLeave}
-          onTouchMove={handleTouchMove}
-          onTouchEnd={handleVisualLeave}
-          className="order-1 lg:order-2 lg:col-span-6 relative bg-gradient-to-br from-[#f4fbfb] via-[#edf7f7] to-[#e4f3f3] h-[225px] sm:h-[360px] lg:h-auto lg:min-h-full overflow-hidden flex items-center justify-center cursor-pointer"
+          onPointerMove={handlePointerMove}
+          onPointerLeave={handleVisualLeave}
+          onPointerCancel={handleVisualLeave}
+          className="order-1 lg:order-2 lg:col-span-6 relative bg-gradient-to-br from-[#f4fbfb] via-[#edf7f7] to-[#e4f3f3] h-[225px] sm:h-[360px] lg:h-auto lg:min-h-full overflow-hidden flex items-center justify-center"
         >
           {/* Interactive 3D Parallax Image Layer */}
           <div

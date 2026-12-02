@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Sparkles, Phone } from 'lucide-react';
 import { trackContactEvent } from '@/lib/analytics';
 import LineLogoIcon from './LineLogoIcon';
@@ -10,6 +11,8 @@ import LineLogoIcon from './LineLogoIcon';
 const LINE_URL = 'https://lin.ee/h4oaM2D';
 
 export default function SalesNavbar() {
+  const pathname = usePathname();
+  const isHome = pathname === '/';
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSection, setActiveSection] = useState<string>('');
   const [isScrolled, setIsScrolled] = useState(false);
@@ -23,6 +26,11 @@ export default function SalesNavbar() {
       const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
       setScrollProgress(progress);
       setIsScrolled(scrollTop > 16);
+
+      if (!isHome) {
+        setActiveSection('');
+        return;
+      }
 
       // Active section spy
       let current = '';
@@ -42,7 +50,9 @@ export default function SalesNavbar() {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [isHome]);
+
+  const sectionHref = (id: string) => (isHome ? `#${id}` : `/#${id}`);
 
   const navLinkClass = (id: string, responsive: string) =>
     `${responsive} items-center px-3 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 ${
@@ -107,20 +117,20 @@ export default function SalesNavbar() {
 
         {/* Right Actions with Active Section Spy */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-          <a href="#portfolio" className={navLinkClass('portfolio', 'hidden md:inline-flex')}>
+          <Link href={sectionHref('portfolio')} className={navLinkClass('portfolio', 'hidden md:inline-flex')}>
             ผลงานจริง
-          </a>
+          </Link>
 
-          <a href="#process" className={navLinkClass('process', 'hidden lg:inline-flex')}>
+          <Link href={sectionHref('process')} className={navLinkClass('process', 'hidden lg:inline-flex')}>
             ขั้นตอนทำงาน
-          </a>
+          </Link>
 
-          <a href="#faq" className={navLinkClass('faq', 'hidden xl:inline-flex')}>
+          <Link href={sectionHref('faq')} className={navLinkClass('faq', 'hidden xl:inline-flex')}>
             คำถามที่พบบ่อย
-          </a>
+          </Link>
 
-          <a
-            href="#pricing"
+          <Link
+            href={sectionHref('pricing')}
             className={`hidden sm:inline-flex items-center px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 ${
               activeSection === 'pricing'
                 ? 'bg-teal-600 text-white shadow-sm'
@@ -128,7 +138,7 @@ export default function SalesNavbar() {
             }`}
           >
             ราคาเดียว 7,990.-
-          </a>
+          </Link>
 
           <a
             href="tel:0924797666"

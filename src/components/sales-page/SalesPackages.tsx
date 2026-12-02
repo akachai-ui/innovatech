@@ -28,6 +28,12 @@ export default function SalesPackages() {
   useEffect(() => {
     setPromoDeadline(getThaiMonthEndPromo());
 
+    const params = new URLSearchParams(window.location.search);
+    const param = params.get('mode') || params.get('track');
+    if (param === 'redesign') {
+      setMode('redesign');
+    }
+
     const onSelectTrack = (event: Event) => {
       const detail = (event as CustomEvent<'new' | 'redesign'>).detail;
       if (detail === 'new' || detail === 'redesign') {
@@ -125,7 +131,7 @@ export default function SalesPackages() {
   return (
     <section
       id="pricing"
-      className="relative w-full overflow-hidden border-y border-slate-200/80 bg-white"
+      className="relative w-full overflow-hidden border-y border-slate-200/80 bg-white scroll-mt-20 sm:scroll-mt-24"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 lg:min-h-[calc(100vh-64px)]">
         {/* LEFT FULL-BLEED HALF: Hybrid 3D Luxury Poster + Interactive Mode Toggle */}
@@ -319,36 +325,37 @@ export default function SalesPackages() {
             </ScrollReveal>
 
             {/* 8 Interactive Value Cards (Compact 4+4 expandable on Mobile, all 8 visible on sm+) */}
-            <div key={mode} className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-              {activeContent.items.map((item, idx) => (
-                <ScrollReveal
-                  key={`${mode}-${idx}`}
-                  delayMs={idx * 40}
-                  className={!showAllMobile && idx >= 4 ? 'hidden sm:block' : 'block'}
-                >
-                  <TiltCard
-                    maxTilt={4}
-                    className="h-full rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:border-teal-300 hover:shadow-lg transition-colors"
+            <ScrollReveal>
+              <div key={mode} className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                {activeContent.items.map((item, idx) => (
+                  <div
+                    key={`${mode}-${idx}`}
+                    className={!showAllMobile && idx >= 4 ? 'hidden sm:block' : 'block'}
                   >
-                    <div className="p-3.5 sm:p-4 flex items-start gap-2.5 sm:gap-3">
-                      <CheckCircle2
-                        className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 mt-0.5 ${
-                          mode === 'new' ? 'text-teal-600' : 'text-sky-600'
-                        }`}
-                      />
-                      <div className="space-y-0.5 sm:space-y-1">
-                        <h3 className="text-[13px] sm:text-sm font-bold text-slate-900 tracking-[0.01em] leading-snug">
-                          {item.title}
-                        </h3>
-                        <p className="text-[11.5px] sm:text-xs text-slate-500 leading-[1.6] tracking-[0.01em]">
-                          {item.desc}
-                        </p>
+                    <TiltCard
+                      maxTilt={4}
+                      className="h-full rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:border-teal-300 hover:shadow-lg transition-colors"
+                    >
+                      <div className="p-3.5 sm:p-4 flex items-start gap-2.5 sm:gap-3">
+                        <CheckCircle2
+                          className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 mt-0.5 ${
+                            mode === 'new' ? 'text-teal-600' : 'text-sky-600'
+                          }`}
+                        />
+                        <div className="space-y-0.5 sm:space-y-1">
+                          <h3 className="text-[13px] sm:text-sm font-bold text-slate-900 tracking-[0.01em] leading-snug">
+                            {item.title}
+                          </h3>
+                          <p className="text-[11.5px] sm:text-xs text-slate-500 leading-[1.6] tracking-[0.01em]">
+                            {item.desc}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                  </TiltCard>
-                </ScrollReveal>
-              ))}
-            </div>
+                    </TiltCard>
+                  </div>
+                ))}
+              </div>
+            </ScrollReveal>
 
             {/* Mobile-Only Show More / Less Toggle (Keeps mobile scroll super clean!) */}
             <button

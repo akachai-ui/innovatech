@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -26,6 +26,8 @@ const LINE_URL = 'https://lin.ee/h4oaM2D';
 export default function SalesFaqAndFinalCta() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
   const [promoDeadline, setPromoDeadline] = useState<ThaiMonthEndPromo | null>(null);
+  const [currentYear, setCurrentYear] = useState<number>(2026);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Interactive 3-Step Brief Builder state for Section 6
   const [briefService, setBriefService] = useState('สร้างเว็บไซต์ธุรกิจใหม่');
@@ -35,18 +37,70 @@ export default function SalesFaqAndFinalCta() {
 
   useEffect(() => {
     setPromoDeadline(getThaiMonthEndPromo());
+    const bkkYear = Number(
+      new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Bangkok', year: 'numeric' }).format(new Date())
+    );
+    if (!Number.isNaN(bkkYear)) {
+      setCurrentYear(bkkYear);
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const param = params.get('mode') || params.get('track');
+    if (param === 'redesign') {
+      setBriefService('รีโนเวท / ปรับปรุงเว็บเก่า');
+    }
+
+    const onSelectTrack = (event: Event) => {
+      const detail = (event as CustomEvent<'new' | 'redesign'>).detail;
+      if (detail === 'new') {
+        setBriefService('สร้างเว็บไซต์ธุรกิจใหม่');
+      } else if (detail === 'redesign') {
+        setBriefService('รีโนเวท / ปรับปรุงเว็บเก่า');
+      }
+    };
+    window.addEventListener('select-service-track', onSelectTrack);
+
+    return () => {
+      window.removeEventListener('select-service-track', onSelectTrack);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
   }, []);
 
   const generatedBrief = `สนใจโปรเว็บไซต์ธุรกิจ ฿7,990 ครับ • ต้องการ: ${briefService} | ธุรกิจ: ${briefIndustry} | เป้าหมาย: ${briefGoal} (ขอรับโครงสร้างฟรีใน 24 ชม.)`;
 
   const handleCopyBrief = async () => {
+    let success = false;
     try {
-      await navigator.clipboard.writeText(generatedBrief);
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(generatedBrief);
+        success = true;
+      }
+    } catch {
+      success = false;
+    }
+
+    // Fallback for LINE / Facebook In-App Browsers and older iOS Safari
+    if (!success && typeof document !== 'undefined') {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = generatedBrief;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        success = document.execCommand('copy');
+        document.body.removeChild(textarea);
+      } catch {
+        success = false;
+      }
+    }
+
+    if (success) {
       setCopied(true);
       trackSalesPageEvent('final_brief_copy', `${briefService}_${briefIndustry}`);
-      setTimeout(() => setCopied(false), 2500);
-    } catch {
-      // Clipboard API fallback ignored safely
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2500);
     }
   };
 
@@ -90,11 +144,14 @@ export default function SalesFaqAndFinalCta() {
       {/* ===================================================================== */}
       {/* SECTION 5: FAQ (Smooth Animated 2-Column Clean Corporate Layout) */}
       {/* ===================================================================== */}
-      <section id="faq" className="relative w-full py-12 sm:py-24 bg-white border-t border-slate-200/80">
+      <section
+        id="faq"
+        className="relative w-full py-12 sm:py-24 bg-white border-t border-slate-200/80 scroll-mt-20 sm:scroll-mt-24 overflow-x-clip"
+      >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-14 items-start">
             {/* Left Sticky Intro & Direct Question Box (Quick-Ask card moves cleanly on mobile) */}
-            <ScrollReveal direction="left" className="lg:col-span-4 lg:sticky lg:top-24 space-y-4 sm:space-y-5">
+            <ScrollReveal direction="up" className="lg:col-span-4 lg:sticky lg:top-24 space-y-4 sm:space-y-5">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 sm:px-4 sm:py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-[11.5px] sm:text-[13px] font-semibold tracking-[0.015em]">
                 <HelpCircle className="w-3.5 h-3.5 text-teal-600 shrink-0" />
                 <span>คำถามที่พบบ่อย (FAQ)</span>
@@ -444,7 +501,7 @@ export default function SalesFaqAndFinalCta() {
           {/* Bottom Row: Structured Nav Pills + PDPA Badge & Clean Single-Line Copyright */}
           <div className="pt-5 sm:pt-6 flex flex-col-reverse sm:flex-row items-center justify-between gap-4 sm:gap-6">
             <p className="text-[11.5px] sm:text-xs text-slate-400 text-center sm:text-left tracking-[0.01em] leading-relaxed">
-              © {new Date().getFullYear()} InnovaTech Solutions · innovatechth.com
+              © {currentYear} InnovaTech Solutions · innovatechth.com
               <span className="hidden sm:inline"> · All rights reserved.</span>
             </p>
 
@@ -484,8 +541,8 @@ export default function SalesFaqAndFinalCta() {
         </div>
       </footer>
 
-      {/* 📱 MOBILE STICKY BOTTOM CONVERSION BAR (Crisp Single-Line Fit on 360px+ Screens) */}
-      <div className="fixed bottom-0 inset-x-0 z-50 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-2 shadow-[0_-4px_20px_rgba(15,23,42,0.08)]">
+      {/* 📱 MOBILE STICKY BOTTOM CONVERSION BAR (Crisp Single-Line Fit + iPhone Home Indicator Safe-Area) */}
+      <div className="fixed bottom-0 inset-x-0 z-50 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(15,23,42,0.08)]">
         <div className="flex items-center gap-2 max-w-lg mx-auto">
           <a
             href="tel:0924797666"

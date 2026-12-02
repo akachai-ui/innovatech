@@ -22,7 +22,11 @@ export function ScrollReveal({
     const el = ref.current;
     if (!el) return;
 
-    if (typeof IntersectionObserver === 'undefined') {
+    if (
+      typeof IntersectionObserver === 'undefined' ||
+      (typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    ) {
       setShown(true);
       return;
     }
@@ -36,7 +40,7 @@ export function ScrollReveal({
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.02, rootMargin: '0px 0px 40px 0px' }
     );
 
     observer.observe(el);
@@ -45,18 +49,18 @@ export function ScrollReveal({
 
   const hiddenTransform =
     direction === 'up'
-      ? 'translate-y-7'
+      ? 'translate-y-6'
       : direction === 'left'
-        ? '-translate-x-7'
+        ? '-translate-x-6'
         : direction === 'right'
-          ? 'translate-x-7'
+          ? 'translate-x-6'
           : '';
 
   return (
     <div
       ref={ref}
       style={{ transitionDelay: `${delayMs}ms` }}
-      className={`transition-all duration-700 ease-out will-change-transform ${
+      className={`transition-all duration-700 ease-out ${
         shown ? 'opacity-100 translate-x-0 translate-y-0' : `opacity-0 ${hiddenTransform}`
       } ${className}`}
     >
@@ -80,7 +84,8 @@ export function TiltCard({ children, className = '', maxTilt = 5 }: TiltCardProp
     active: false,
   });
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
     const el = cardRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -96,7 +101,7 @@ export function TiltCard({ children, className = '', maxTilt = 5 }: TiltCardProp
     setGlow({ x: px * 100, y: py * 100, active: true });
   };
 
-  const handleMouseLeave = () => {
+  const handlePointerLeave = () => {
     setStyle({
       transform: 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)',
       transition: 'transform 450ms cubic-bezier(0.22, 1, 0.36, 1)',
@@ -107,10 +112,11 @@ export function TiltCard({ children, className = '', maxTilt = 5 }: TiltCardProp
   return (
     <div
       ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      onPointerCancel={handlePointerLeave}
       style={style}
-      className={`relative will-change-transform ${className}`}
+      className={`relative ${className}`}
     >
       {/* Subtle Pointer Specular Highlight */}
       <div
