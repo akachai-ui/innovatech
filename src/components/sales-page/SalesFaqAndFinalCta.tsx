@@ -14,6 +14,7 @@ import {
   HelpCircle,
   Copy,
   Check,
+  ShieldCheck,
 } from 'lucide-react';
 import { trackContactEvent, trackSalesPageEvent } from '@/lib/analytics';
 import { getThaiMonthEndPromo, type ThaiMonthEndPromo } from '@/lib/promoDate';
@@ -379,9 +380,10 @@ export default function SalesFaqAndFinalCta() {
       {/* ===================================================================== */}
       {/* CLEAN LIGHT CORPORATE FOOTER */}
       {/* ===================================================================== */}
-      <footer className="bg-white border-t border-slate-200 pt-9 pb-24 md:pb-12">
+      <footer className="bg-slate-50/70 border-t border-slate-200/90 pt-9 sm:pt-11 pb-24 md:pb-12">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
-          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-7 border-b border-slate-200">
+          {/* Top Row: Brand & Contact Chips */}
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 sm:gap-6 pb-6 sm:pb-7 border-b border-slate-200/80">
             <div className="flex items-center gap-3">
               <div className="relative w-10 h-10 rounded-xl bg-white border border-slate-200 shadow-sm p-1 flex items-center justify-center shrink-0">
                 <Image
@@ -394,65 +396,88 @@ export default function SalesFaqAndFinalCta() {
                 />
               </div>
               <div>
-                <div className="text-base font-black text-slate-900 tracking-tight">
+                <div className="text-[15px] sm:text-base font-black text-slate-900 tracking-tight">
                   INNOVA<span className="text-teal-600">TECH</span> SOLUTIONS
                 </div>
-                <div className="text-xs text-slate-500 tracking-[0.01em]">
-                  รับทำเว็บไซต์ธุรกิจ ปรับปรุงเว็บเก่า &amp; พัฒนาระบบซอฟต์แวร์ Custom 100%
+                <div className="text-[11.5px] sm:text-xs text-slate-500 tracking-[0.01em] leading-relaxed">
+                  รับทำเว็บไซต์ธุรกิจ ปรับปรุงเว็บเก่า &amp; พัฒนาระบบ Custom 100%
                 </div>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs sm:text-sm text-slate-600">
+            <div className="w-full lg:w-auto grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-x-5 sm:gap-y-2.5 text-xs sm:text-sm text-slate-600">
               <a
                 href={LINE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackContactEvent('WebDesign_Footer_LINE')}
-                className="inline-flex items-center gap-1.5 hover:text-teal-700 font-semibold"
+                className="inline-flex items-center gap-2 px-3 py-2 sm:p-0 rounded-xl sm:rounded-none bg-white sm:bg-transparent border border-slate-200/80 sm:border-0 hover:border-teal-300 hover:text-teal-700 font-semibold transition-colors"
               >
-                <span className="w-5 h-5 rounded-full bg-[#06C755] flex items-center justify-center p-0.5">
+                <span className="w-5 h-5 rounded-full bg-[#06C755] flex items-center justify-center p-0.5 shrink-0">
                   <LineLogoIcon className="w-4 h-4" />
                 </span>
-                <span>LINE OA: @innovatech</span>
+                <span className="truncate">@innovatech</span>
               </a>
               <a
                 href="tel:0924797666"
                 onClick={() => trackContactEvent('WebDesign_Footer_Phone')}
-                className="inline-flex items-center gap-1.5 hover:text-teal-700 font-medium"
+                className="inline-flex items-center gap-2 px-3 py-2 sm:p-0 rounded-xl sm:rounded-none bg-white sm:bg-transparent border border-slate-200/80 sm:border-0 hover:border-teal-300 hover:text-teal-700 font-medium transition-colors"
               >
-                <Phone className="w-4 h-4 text-teal-600" />
-                <span>092-479-7666</span>
+                <Phone className="w-4 h-4 text-teal-600 shrink-0" />
+                <span className="truncate">092-479-7666</span>
               </a>
               <a
                 href="mailto:akachaiha@gmail.com"
                 onClick={() => trackContactEvent('WebDesign_Footer_Email')}
-                className="inline-flex items-center gap-1.5 hover:text-teal-700"
+                className="inline-flex items-center gap-2 px-3 py-2 sm:p-0 rounded-xl sm:rounded-none bg-white sm:bg-transparent border border-slate-200/80 sm:border-0 hover:border-teal-300 hover:text-teal-700 transition-colors min-w-0"
               >
-                <Mail className="w-4 h-4 text-teal-600" />
-                <span>akachaiha@gmail.com</span>
+                <Mail className="w-4 h-4 text-teal-600 shrink-0" />
+                <span className="truncate">akachaiha@gmail.com</span>
               </a>
-              <span className="inline-flex items-center gap-1.5 text-slate-500">
-                <MapPin className="w-4 h-4 text-slate-400" />
-                <span>Bangkok, Thailand</span>
+              <span className="inline-flex items-center gap-2 px-3 py-2 sm:p-0 rounded-xl sm:rounded-none bg-white sm:bg-transparent border border-slate-200/80 sm:border-0 text-slate-500">
+                <MapPin className="w-4 h-4 text-slate-400 shrink-0" />
+                <span className="truncate">Bangkok, Thailand</span>
               </span>
             </div>
           </div>
 
-          <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 text-center sm:text-left">
-            <p>© {new Date().getFullYear()} InnovaTech Solutions (www.innovatechth.com). All rights reserved.</p>
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <a href="#pricing" className="hover:text-teal-700 transition-colors">
-                แพ็กเกจ ฿7,990
-              </a>
-              <a href="#portfolio" className="hover:text-teal-700 transition-colors">
-                ผลงานจริง
-              </a>
-              <a href="#faq" className="hover:text-teal-700 transition-colors">
-                คำถามที่พบบ่อย
-              </a>
-              <Link href="/privacy-policy" className="hover:text-teal-700 font-medium transition-colors">
-                นโยบายความเป็นส่วนตัว
+          {/* Bottom Row: Structured Nav Pills + PDPA Badge & Clean Single-Line Copyright */}
+          <div className="pt-5 sm:pt-6 flex flex-col-reverse sm:flex-row items-center justify-between gap-4 sm:gap-6">
+            <p className="text-[11.5px] sm:text-xs text-slate-400 text-center sm:text-left tracking-[0.01em] leading-relaxed">
+              © {new Date().getFullYear()} InnovaTech Solutions · innovatechth.com
+              <span className="hidden sm:inline"> · All rights reserved.</span>
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-4 w-full sm:w-auto">
+              {/* Quick Section Links */}
+              <div className="flex items-center justify-center gap-2 sm:gap-5">
+                <a
+                  href="#pricing"
+                  className="px-3 py-1.5 sm:p-0 rounded-full sm:rounded-none bg-white sm:bg-transparent border border-slate-200/80 sm:border-0 text-[11.5px] sm:text-xs font-medium text-slate-600 hover:text-teal-700 hover:border-teal-300 transition-colors whitespace-nowrap"
+                >
+                  แพ็กเกจ ฿7,990
+                </a>
+                <a
+                  href="#portfolio"
+                  className="px-3 py-1.5 sm:p-0 rounded-full sm:rounded-none bg-white sm:bg-transparent border border-slate-200/80 sm:border-0 text-[11.5px] sm:text-xs font-medium text-slate-600 hover:text-teal-700 hover:border-teal-300 transition-colors whitespace-nowrap"
+                >
+                  ผลงานจริง
+                </a>
+                <a
+                  href="#faq"
+                  className="px-3 py-1.5 sm:p-0 rounded-full sm:rounded-none bg-white sm:bg-transparent border border-slate-200/80 sm:border-0 text-[11.5px] sm:text-xs font-medium text-slate-600 hover:text-teal-700 hover:border-teal-300 transition-colors whitespace-nowrap"
+                >
+                  คำถามที่พบบ่อย
+                </a>
+              </div>
+
+              {/* Dedicated Legal / PDPA Link */}
+              <Link
+                href="/privacy-policy"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:py-0 sm:px-0 sm:pl-4 sm:border-l sm:border-slate-200 rounded-full sm:rounded-none bg-teal-50/70 sm:bg-transparent border border-teal-200/70 sm:border-y-0 sm:border-r-0 text-[11.5px] sm:text-xs font-semibold text-teal-700 sm:text-slate-600 hover:text-teal-700 transition-colors whitespace-nowrap"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 text-teal-600 shrink-0" />
+                <span>นโยบายความเป็นส่วนตัว</span>
               </Link>
             </div>
           </div>
