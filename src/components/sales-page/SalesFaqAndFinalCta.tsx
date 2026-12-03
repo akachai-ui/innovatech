@@ -454,15 +454,15 @@ export default function SalesFaqAndFinalCta() {
               </div>
               <div>
                 <div className="text-[15px] sm:text-base font-black text-slate-900 tracking-tight">
-                  INNOVA<span className="text-teal-600">TECH</span> SOLUTIONS
+                  INNOVA<span className="text-teal-700">TECH</span> SOLUTIONS
                 </div>
-                <div className="text-[11.5px] sm:text-xs text-slate-500 tracking-[0.01em] leading-relaxed">
+                <div className="text-[11.5px] sm:text-xs text-slate-600 tracking-[0.01em] leading-relaxed">
                   รับทำเว็บไซต์ธุรกิจ ปรับปรุงเว็บเก่า &amp; พัฒนาระบบ Custom 100%
                 </div>
               </div>
             </div>
 
-            <div className="w-full lg:w-auto grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-x-5 sm:gap-y-2.5 text-xs sm:text-sm text-slate-600">
+            <div className="w-full lg:w-auto grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-x-5 sm:gap-y-2.5 text-xs sm:text-sm text-slate-700">
               <a
                 href={LINE_URL}
                 target="_blank"
@@ -480,7 +480,7 @@ export default function SalesFaqAndFinalCta() {
                 onClick={() => trackContactEvent('WebDesign_Footer_Phone')}
                 className="inline-flex items-center gap-2 px-3 py-2 sm:p-0 rounded-xl sm:rounded-none bg-white sm:bg-transparent border border-slate-200/80 sm:border-0 hover:border-teal-300 hover:text-teal-700 font-medium transition-colors"
               >
-                <Phone className="w-4 h-4 text-teal-600 shrink-0" />
+                <Phone className="w-4 h-4 text-teal-700 shrink-0" />
                 <span className="truncate">092-479-7666</span>
               </a>
               <a
@@ -488,11 +488,11 @@ export default function SalesFaqAndFinalCta() {
                 onClick={() => trackContactEvent('WebDesign_Footer_Email')}
                 className="inline-flex items-center gap-2 px-3 py-2 sm:p-0 rounded-xl sm:rounded-none bg-white sm:bg-transparent border border-slate-200/80 sm:border-0 hover:border-teal-300 hover:text-teal-700 transition-colors min-w-0"
               >
-                <Mail className="w-4 h-4 text-teal-600 shrink-0" />
+                <Mail className="w-4 h-4 text-teal-700 shrink-0" />
                 <span className="truncate">akachaiha@gmail.com</span>
               </a>
-              <span className="inline-flex items-center gap-2 px-3 py-2 sm:p-0 rounded-xl sm:rounded-none bg-white sm:bg-transparent border border-slate-200/80 sm:border-0 text-slate-500">
-                <MapPin className="w-4 h-4 text-slate-400 shrink-0" />
+              <span className="inline-flex items-center gap-2 px-3 py-2 sm:p-0 rounded-xl sm:rounded-none bg-white sm:bg-transparent border border-slate-200/80 sm:border-0 text-slate-600">
+                <MapPin className="w-4 h-4 text-slate-500 shrink-0" />
                 <span className="truncate">Bangkok, Thailand</span>
               </span>
             </div>
@@ -500,7 +500,7 @@ export default function SalesFaqAndFinalCta() {
 
           {/* Bottom Row: Structured Nav Pills + PDPA Badge & Clean Single-Line Copyright */}
           <div className="pt-5 sm:pt-6 flex flex-col-reverse sm:flex-row items-center justify-between gap-4 sm:gap-6">
-            <p className="text-[11.5px] sm:text-xs text-slate-400 text-center sm:text-left tracking-[0.01em] leading-relaxed">
+            <p className="text-[11.5px] sm:text-xs text-slate-600 text-center sm:text-left tracking-[0.01em] leading-relaxed">
               © {currentYear} InnovaTech Solutions · innovatechth.com
               <span className="hidden sm:inline"> · All rights reserved.</span>
             </p>

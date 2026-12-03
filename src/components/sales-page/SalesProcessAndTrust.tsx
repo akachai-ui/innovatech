@@ -254,18 +254,22 @@ export default function SalesProcessAndTrust() {
             </div>
           </ScrollReveal>
 
-          {/* Mobile Stepper Dots */}
-          <div className="flex sm:hidden items-center justify-center gap-2 mt-2">
+          {/* Mobile Stepper Dots (24x24px WCAG Touch Target) */}
+          <div className="flex sm:hidden items-center justify-center gap-1 mt-1.5">
             {steps.map((step, idx) => (
               <button
                 key={step.num}
                 type="button"
                 aria-label={`ขั้นตอนที่ ${idx + 1}`}
                 onClick={() => handleSelectStep(idx)}
-                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                  activeStep === idx ? 'w-7 bg-teal-600' : 'w-2 bg-slate-300'
-                }`}
-              />
+                className="min-w-[24px] min-h-[24px] px-1 flex items-center justify-center cursor-pointer"
+              >
+                <span
+                  className={`block h-2 rounded-full transition-all duration-300 ${
+                    activeStep === idx ? 'w-7 bg-teal-700' : 'w-2 bg-slate-300'
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </div>

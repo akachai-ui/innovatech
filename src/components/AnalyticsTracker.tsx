@@ -29,6 +29,25 @@ export default function AnalyticsTracker() {
     gtag('js', new Date());
     ${gaId ? `gtag('config', '${gaId}', { page_path: window.location.pathname });` : ''}
     ${googleAdsId ? `gtag('config', '${googleAdsId}');` : ''}
+    (function(){
+      var loaded = false;
+      function loadGtag(){
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=${primaryGtagId}';
+        document.head.appendChild(s);
+      }
+      ['pointerdown','touchstart','keydown','scroll'].forEach(function(evt){
+        window.addEventListener(evt, loadGtag, { once: true, passive: true });
+      });
+      if (document.readyState === 'complete') {
+        setTimeout(loadGtag, 1200);
+      } else {
+        window.addEventListener('load', function(){ setTimeout(loadGtag, 1200); }, { once: true });
+      }
+    })();
   `;
 
   const fbPixelInitCode = fbPixelId
@@ -55,16 +74,10 @@ export default function AnalyticsTracker() {
     <>
       {/* 📈 GOOGLE TAG (Google Ads AW-18536620934 + GA4 G-VD6HVNVRJC) */}
       {primaryGtagId && (
-        <>
-          <script
-            async
-            src={`https://www.googletagmanager.com/gtag/js?id=${primaryGtagId}`}
-          />
-          <script
-            id="google-tag-init"
-            dangerouslySetInnerHTML={{ __html: googleTagInitCode }}
-          />
-        </>
+        <script
+          id="google-tag-init"
+          dangerouslySetInnerHTML={{ __html: googleTagInitCode }}
+        />
       )}
 
       {/* 🎯 META PIXEL (Optional — loads only when real ID is set) */}

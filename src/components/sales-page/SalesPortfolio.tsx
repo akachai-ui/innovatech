@@ -254,19 +254,23 @@ export default function SalesPortfolio() {
           </div>
         </ScrollReveal>
 
-        {/* Clickable Mobile Pagination Dots */}
+        {/* Clickable Mobile Pagination Dots (24x24px WCAG Touch Target) */}
         {visibleProjects.length > 1 && (
-          <div className="flex md:hidden items-center justify-center gap-2 mt-3">
+          <div className="flex md:hidden items-center justify-center gap-1 mt-2">
             {visibleProjects.map((_, idx) => (
               <button
                 key={idx}
                 type="button"
                 aria-label={`ดูผลงานที่ ${idx + 1}`}
                 onClick={() => scrollToCard(idx)}
-                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                  activeIdx === idx ? 'w-7 bg-teal-600' : 'w-2 bg-slate-300'
-                }`}
-              />
+                className="min-w-[24px] min-h-[24px] px-1 flex items-center justify-center cursor-pointer"
+              >
+                <span
+                  className={`block h-2 rounded-full transition-all duration-300 ${
+                    activeIdx === idx ? 'w-7 bg-teal-700' : 'w-2 bg-slate-300'
+                  }`}
+                />
+              </button>
             ))}
           </div>
         )}

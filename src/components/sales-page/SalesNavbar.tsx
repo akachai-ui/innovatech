@@ -107,9 +107,9 @@ export default function SalesNavbar() {
           </div>
           <div className="leading-tight">
             <span className="text-[15px] sm:text-lg font-black tracking-tight text-slate-900 block">
-              INNOVA<span className="text-teal-600">TECH</span>
+              INNOVA<span className="text-teal-700">TECH</span>
             </span>
-            <span className="block text-[8.5px] sm:text-[9px] uppercase tracking-wider text-slate-500 font-semibold">
+            <span className="block text-[8.5px] sm:text-[9px] uppercase tracking-wider text-slate-600 font-semibold">
               Business Web Studio
             </span>
           </div>

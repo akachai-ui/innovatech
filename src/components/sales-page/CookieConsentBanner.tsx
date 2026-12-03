@@ -49,8 +49,8 @@ export default function CookieConsentBanner() {
   if (!visible) return null;
 
   return (
-    <aside
-      role="dialog"
+    <div
+      role="region"
       aria-label="การยินยอมใช้งานคุกกี้"
       className={`fixed z-50 left-3 right-3 md:bottom-6 md:left-6 md:right-auto md:max-w-[390px] ${
         isHome ? 'bottom-[70px]' : 'bottom-3'
@@ -82,9 +82,9 @@ export default function CookieConsentBanner() {
             type="button"
             onClick={() => handleChoice('essential')}
             aria-label="ปิดแถบคุกกี้"
-            className="w-6 h-6 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-full text-slate-500 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center shrink-0 transition-colors cursor-pointer"
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
@@ -92,19 +92,19 @@ export default function CookieConsentBanner() {
           <button
             type="button"
             onClick={() => handleChoice('essential')}
-            className="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs tracking-[0.01em] transition-colors cursor-pointer"
+            className="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs tracking-[0.01em] transition-colors cursor-pointer"
           >
             เฉพาะที่จำเป็น
           </button>
           <button
             type="button"
             onClick={() => handleChoice('accepted')}
-            className="flex-1 py-2.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs tracking-[0.01em] shadow-sm shadow-teal-600/20 transition-all cursor-pointer"
+            className="flex-1 py-2.5 px-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs tracking-[0.01em] shadow-sm shadow-teal-700/20 transition-all cursor-pointer"
           >
             ยอมรับทั้งหมด
           </button>
         </div>
       </div>
-    </aside>
+    </div>
   );
 }

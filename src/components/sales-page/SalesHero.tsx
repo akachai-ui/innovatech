@@ -68,21 +68,26 @@ export default function SalesHero() {
           onPointerCancel={handleVisualLeave}
           className="order-1 lg:order-2 lg:col-span-6 relative bg-gradient-to-br from-[#f4fbfb] via-[#edf7f7] to-[#e4f3f3] h-[225px] sm:h-[360px] lg:h-auto lg:min-h-full overflow-hidden flex items-center justify-center"
         >
-          {/* Interactive 3D Parallax Image Layer */}
+          {/* Interactive 3D Parallax Image Layer (Zero idle transform for instant LCP paint) */}
           <div
-            className="absolute inset-0 will-change-transform"
-            style={{
-              transform: `perspective(1200px) rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg) scale(${tilt.hovering ? 1.04 : 1.01})`,
-              transition: tilt.hovering
-                ? 'transform 140ms ease-out'
-                : 'transform 600ms cubic-bezier(0.22, 1, 0.36, 1)',
-            }}
+            className="absolute inset-0"
+            style={
+              tilt.hovering
+                ? {
+                    transform: `perspective(1200px) rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg) scale(1.04)`,
+                    transition: 'transform 140ms ease-out',
+                  }
+                : {
+                    transition: 'transform 600ms cubic-bezier(0.22, 1, 0.36, 1)',
+                  }
+            }
           >
             <Image
               src="/images/hero-3d-sales.jpg"
               alt="กราฟิก 3D แสดงเว็บไซต์ธุรกิจช่วยเพิ่มยอดขาย สร้างความน่าเชื่อถือ ค้นเจอบน Google และรับลูกค้าทักได้ 24 ชม."
               fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              sizes="(max-width: 640px) 420px, (max-width: 1024px) 750px, 50vw"
+              quality={70}
               className="object-contain sm:object-cover object-center select-none pointer-events-none"
               priority
             />
