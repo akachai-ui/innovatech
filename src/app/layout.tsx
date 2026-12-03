@@ -91,11 +91,10 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
+        {/* Analytics & Google Ads Tag (GA4 + AW-18536620934) */}
+        <AnalyticsTracker />
       </head>
       <body className="antialiased min-h-screen bg-white text-slate-900 selection:bg-teal-200 selection:text-slate-950">
-        {/* Analytics & Pixel Tracking (GA4 & Meta Pixel) */}
-        <AnalyticsTracker />
-
         {/* Main Page Content */}
         {children}
 

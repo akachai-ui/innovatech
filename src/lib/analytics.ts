@@ -7,11 +7,16 @@ declare global {
   }
 }
 
+const DEFAULT_GOOGLE_ADS_ID = 'AW-18536620934';
+const DEFAULT_GOOGLE_ADS_LABEL = 'CT7KCJ7y1sMdEIbH-YZF';
+
 export const trackContactEvent = (channel: string = 'LINE') => {
   if (typeof window === 'undefined') return;
 
-  const googleAdsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim();
-  const googleAdsLabel = process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL?.trim();
+  const googleAdsId = (process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || DEFAULT_GOOGLE_ADS_ID).trim();
+  const googleAdsLabel = (
+    process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL || DEFAULT_GOOGLE_ADS_LABEL
+  ).trim();
 
   // 1. Google Analytics 4 + Google Ads Conversion (beacon ensures mobile LINE/Phone app switches never drop hits)
   if (typeof window.gtag === 'function') {
